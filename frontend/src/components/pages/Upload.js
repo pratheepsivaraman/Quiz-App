@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { resourcesAPI } from '../../services/api';
-import { Upload as UploadIcon, File, X, CheckCircle, AlertCircle } from 'lucide-react';
+import { CloudUpload, File, X, CheckCircle, AlertCircle, FileUp } from 'lucide-react';
 import './Upload.css';
 
 const Upload = () => {
@@ -175,11 +175,13 @@ const Upload = () => {
   }
 
   return (
-    <div className="upload-page">
-      <div className="upload-container">
-        <div className="upload-header">
-          <h1>📤 Upload Resource</h1>
-          <p>Share educational materials with your community</p>
+    <div className="full-width-container">
+      <div className="content-container">
+        <div className="upload-header-neat">
+          <div className="upload-title-section">
+            <h1 className="upload-title">📤 Upload Resource</h1>
+            <p className="upload-subtitle">Share educational materials with your community</p>
+          </div>
         </div>
 
         <div className="upload-card">
@@ -209,7 +211,7 @@ const Upload = () => {
                       id="file-input"
                     />
                     <label htmlFor="file-input" className="file-input-label">
-                      <UploadIcon size={48} className="upload-icon" />
+                      <CloudUpload size={48} className="upload-icon" />
                       <h3>Drop your file here or click to browse</h3>
                       <p>Supports PDF, DOC, DOCX, PPT, PPTX, TXT, Images</p>
                       <span className="file-size-limit">Maximum file size: 10MB</span>
@@ -332,7 +334,7 @@ const Upload = () => {
                   </>
                 ) : (
                   <>
-                    <UploadIcon size={20} />
+                    <FileUp size={20} />
                     Upload Resource
                   </>
                 )}

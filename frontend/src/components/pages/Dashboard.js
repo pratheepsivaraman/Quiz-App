@@ -90,125 +90,127 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="dashboard">
-      <div className="dashboard-header">
-        <h1>Welcome back, {user?.name}!</h1>
-        <p>Here's your activity overview</p>
-      </div>
+    <div className="full-width-container">
+      <div className="content-container">
+        <div className="dashboard-header">
+          <h1>Welcome back, {user?.name}!</h1>
+          <p>Here's your activity overview</p>
+        </div>
 
-      {/* Stats Cards */}
-      <div className="stats-grid">
-        <div className="stat-card">
-          <div className="stat-icon" style={{ backgroundColor: '#007bff' }}>
-            <Upload size={24} />
-          </div>
-          <div className="stat-info">
-            <h3>{stats.myUploads}</h3>
-            <p>My Uploads</p>
-          </div>
-        </div>
-        
-        <div className="stat-card">
-          <div className="stat-icon" style={{ backgroundColor: '#ffc107' }}>
-            <Bookmark size={24} />
-          </div>
-          <div className="stat-info">
-            <h3>{stats.myBookmarks}</h3>
-            <p>Bookmarks</p>
-          </div>
-        </div>
-        
-        <div className="stat-card">
-          <div className="stat-icon" style={{ backgroundColor: '#28a745' }}>
-            <TrendingUp size={24} />
-          </div>
-          <div className="stat-info">
-            <h3>{stats.totalDownloads}</h3>
-            <p>Total Downloads</p>
-          </div>
-        </div>
-        
-        <div className="stat-card">
-          <div className="stat-icon" style={{ backgroundColor: '#6f42c1' }}>
-            <Star size={24} />
-          </div>
-          <div className="stat-info">
-            <h3>{stats.myFeedback}</h3>
-            <p>Reviews Given</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="dashboard-section">
-        <h2>Quick Actions</h2>
-        <div className="quick-actions-grid">
-          {quickActions.map((action, index) => (
-            <Link 
-              key={index} 
-              to={action.link} 
-              className="quick-action-card"
-              style={{ borderColor: action.color }}
-            >
-              <div className="action-icon" style={{ color: action.color }}>
-                {action.icon}
-              </div>
-              <h3>{action.title}</h3>
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      {/* Recent Activity */}
-      <div className="dashboard-section">
-        <h2>Recent Activity</h2>
-        <div className="activity-list">
-          {recentActivity.length > 0 ? (
-            recentActivity.map((activity, index) => (
-              <div key={index} className="activity-item">
-                <div className="activity-icon">
-                  {activity.type === 'upload' ? <Upload size={20} /> : <Bookmark size={20} />}
-                </div>
-                <div className="activity-content">
-                  <h4>{activity.title}</h4>
-                  <p>{activity.description}</p>
-                  <small>{new Date(activity.date).toLocaleDateString()}</small>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="no-activity">
-              <p>No recent activity</p>
-              <Link to="/resources" className="btn btn-primary">
-                Start browsing resources
-              </Link>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Role-specific sections */}
-      {(isFaculty || isAdmin) && (
-        <div className="dashboard-section">
-          <h2>Faculty Tools</h2>
-          <div className="faculty-tools">
-            <Link to="/upload" className="tool-card">
+        {/* Stats Cards */}
+        <div className="stats-grid">
+          <div className="stat-card">
+            <div className="stat-icon" style={{ backgroundColor: '#007bff' }}>
               <Upload size={24} />
-              <span>Upload Course Material</span>
-            </Link>
-            <Link to="/calendar" className="tool-card">
-              <Calendar size={24} />
-              <span>Manage Calendar</span>
-            </Link>
-            {isAdmin && (
-              <Link to="/admin" className="tool-card">
-                <Settings size={24} />
-                <span>Admin Panel</span>
+            </div>
+            <div className="stat-info">
+              <h3>{stats.myUploads}</h3>
+              <p>My Uploads</p>
+            </div>
+          </div>
+          
+          <div className="stat-card">
+            <div className="stat-icon" style={{ backgroundColor: '#ffc107' }}>
+              <Bookmark size={24} />
+            </div>
+            <div className="stat-info">
+              <h3>{stats.myBookmarks}</h3>
+              <p>Bookmarks</p>
+            </div>
+          </div>
+          
+          <div className="stat-card">
+            <div className="stat-icon" style={{ backgroundColor: '#28a745' }}>
+              <TrendingUp size={24} />
+            </div>
+            <div className="stat-info">
+              <h3>{stats.totalDownloads}</h3>
+              <p>Total Downloads</p>
+            </div>
+          </div>
+          
+          <div className="stat-card">
+            <div className="stat-icon" style={{ backgroundColor: '#6f42c1' }}>
+              <Star size={24} />
+            </div>
+            <div className="stat-info">
+              <h3>{stats.myFeedback}</h3>
+              <p>Reviews Given</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="dashboard-section">
+          <h2>Quick Actions</h2>
+          <div className="quick-actions-grid">
+            {quickActions.map((action, index) => (
+              <Link 
+                key={index} 
+                to={action.link} 
+                className="quick-action-card"
+                style={{ borderColor: action.color }}
+              >
+                <div className="action-icon" style={{ color: action.color }}>
+                  {action.icon}
+                </div>
+                <h3>{action.title}</h3>
               </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="dashboard-section">
+          <h2>Recent Activity</h2>
+          <div className="activity-list">
+            {recentActivity.length > 0 ? (
+              recentActivity.map((activity, index) => (
+                <div key={index} className="activity-item">
+                  <div className="activity-icon">
+                    {activity.type === 'upload' ? <Upload size={20} /> : <Bookmark size={20} />}
+                  </div>
+                  <div className="activity-content">
+                    <h4>{activity.title}</h4>
+                    <p>{activity.description}</p>
+                    <small>{new Date(activity.date).toLocaleDateString()}</small>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="no-activity">
+                <p>No recent activity</p>
+                <Link to="/resources" className="btn btn-primary">
+                  Start browsing resources
+                </Link>
+              </div>
             )}
           </div>
         </div>
-      )}
+
+        {/* Role-specific sections */}
+        {(isFaculty || isAdmin) && (
+          <div className="dashboard-section">
+            <h2>Faculty Tools</h2>
+            <div className="faculty-tools">
+              <Link to="/upload" className="tool-card">
+                <Upload size={24} />
+                <span>Upload Course Material</span>
+              </Link>
+              <Link to="/calendar" className="tool-card">
+                <Calendar size={24} />
+                <span>Manage Calendar</span>
+              </Link>
+              {isAdmin && (
+                <Link to="/admin" className="tool-card">
+                  <Settings size={24} />
+                  <span>Admin Panel</span>
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
